@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vajíčková Party 🥚</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yolk:      #F5C400;
+      --yolk-deep: #E0A800;
+      --yolk-pale: #FFF3A3;
+      --shell:     #FFF8E7;
+      --brown:     #3B2A1A;
+      --dark:      #1C1C1C;
+      --white:     #FFFFFF;
+      --accent:    #D64F00;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--shell);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── CROSSHATCH UTILITY ── */
+    .hatch-bg {
+      background-image:
+        repeating-linear-gradient(45deg,  rgba(0,0,0,0.04) 0, rgba(0,0,0,0.04) 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(0,0,0,0.04) 0, rgba(0,0,0,0.04) 1px, transparent 0, transparent 50%);
+      background-size: 14px 14px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--yolk);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.75rem 2rem;
+      border-bottom: 3px solid var(--brown);
+      box-shadow: 0 2px 0 var(--yolk-deep);
+    }
+    .nav-logo {
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.6rem;
+      color: var(--brown);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      color: var(--brown); text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.25rem 0.5rem; border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .nav-links a:hover { background: rgba(0,0,0,0.1); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: var(--yolk);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg,  rgba(255,255,255,0.15) 0, rgba(255,255,255,0.15) 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.15) 0, rgba(255,255,255,0.15) 1px, transparent 0, transparent 50%);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+    .hero-egg-left, .hero-egg-right {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      font-size: 9rem; opacity: 0.18; pointer-events: none;
+      user-select: none;
+    }
+    .hero-egg-left  { left: -1rem; }
+    .hero-egg-right { right: -1rem; transform: translateY(-50%) scaleX(-1); }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--brown); color: var(--yolk);
+      font-family: 'Boogaloo', cursive;
+      font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(3rem, 9vw, 7rem);
+      color: var(--brown);
+      line-height: 1;
+      text-shadow: 4px 4px 0 rgba(0,0,0,0.12);
+      position: relative;
+    }
+    .hero h1 em {
+      font-style: normal; color: var(--accent);
+      display: block; font-size: 0.6em;
+    }
+    .hero-sub {
+      margin-top: 1.25rem;
+      font-size: 1.15rem; font-weight: 500;
+      color: var(--brown); opacity: 0.85;
+      position: relative;
+    }
+    .hero-info-pills {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 0.75rem; margin-top: 2rem; position: relative;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--white); color: var(--brown);
+      font-weight: 700; font-size: 0.95rem;
+      padding: 0.5rem 1.2rem; border-radius: 999px;
+      border: 2.5px solid var(--brown);
+      box-shadow: 3px 3px 0 var(--brown);
+    }
+    .cta-btn {
+      display: inline-block; margin-top: 2.5rem;
+      background: var(--brown); color: var(--yolk);
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.3rem; letter-spacing: 0.05em;
+      padding: 0.75rem 2.5rem; border-radius: 8px;
+      text-decoration: none;
+      border: 3px solid var(--brown);
+      box-shadow: 5px 5px 0 rgba(0,0,0,0.2);
+      transition: transform 0.12s, box-shadow 0.12s;
+      position: relative;
+    }
+    .cta-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 rgba(0,0,0,0.2); }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 4.5rem 1.5rem; }
+    .section-inner { max-width: 1000px; margin: 0 auto; }
+    .section-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+    .section-title span { color: var(--accent); }
+    .section-divider {
+      width: 60px; height: 4px;
+      background: var(--yolk);
+      border-radius: 2px; margin-bottom: 2rem;
+      border: 1.5px solid var(--brown);
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; align-items: center;
+    }
+    @media (max-width: 650px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-text p { line-height: 1.75; margin-bottom: 1rem; font-size: 1.05rem; }
+    .about-text strong { color: var(--accent); }
+    .about-visual {
+      background: var(--yolk);
+      border: 3px solid var(--brown);
+      border-radius: 16px;
+      box-shadow: 6px 6px 0 var(--brown);
+      padding: 2rem;
+      text-align: center;
+    }
+    .big-egg { font-size: 6rem; line-height: 1; }
+    .about-visual p {
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.5rem; color: var(--brown);
+      margin-top: 0.75rem;
+    }
+
+    /* ── RULES ── */
+    .rules-section { background: var(--brown); }
+    .rules-section .section-title { color: var(--yolk); }
+    .rules-section .section-divider { background: var(--yolk); }
+    .rules-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+    .rule-card {
+      background: var(--yolk);
+      border: 2.5px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .rule-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg,  rgba(255,255,255,0.18) 0, rgba(255,255,255,0.18) 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.18) 0, rgba(255,255,255,0.18) 1px, transparent 0, transparent 50%);
+      background-size: 10px 10px;
+      pointer-events: none;
+    }
+    .rule-num {
+      font-family: 'Boogaloo', cursive;
+      font-size: 2.5rem; color: var(--brown); opacity: 0.2;
+      line-height: 1; margin-bottom: 0.25rem;
+    }
+    .rule-card h3 {
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.2rem; color: var(--brown);
+      margin-bottom: 0.4rem; position: relative;
+    }
+    .rule-card p { font-size: 0.9rem; color: var(--brown); opacity: 0.85; position: relative; line-height: 1.55; }
+
+    /* ── TEAM ── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .team-card {
+      background: var(--white);
+      border: 3px solid var(--brown);
+      border-radius: 16px;
+      box-shadow: 5px 5px 0 var(--brown);
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .team-card:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--brown); }
+    .team-photo {
+      width: 100%; aspect-ratio: 1;
+      background: var(--yolk-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      border-bottom: 3px solid var(--brown);
+      overflow: hidden;
+    }
+    .team-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .team-photo.placeholder { font-size: 4rem; }
+    .team-info { padding: 1.25rem 1.25rem 1.5rem; }
+    .team-role {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .team-name {
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.75rem; color: var(--brown);
+      line-height: 1.1;
+    }
+    .team-badge {
+      display: inline-block; margin-top: 0.5rem;
+      background: var(--yolk); color: var(--brown);
+      font-size: 0.8rem; font-weight: 700;
+      padding: 0.2rem 0.6rem; border-radius: 999px;
+      border: 1.5px solid var(--brown);
+    }
+
+    /* ── RSVP ── */
+    .rsvp-section {
+      background: var(--yolk);
+      position: relative; overflow: hidden;
+    }
+    .rsvp-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg,  rgba(0,0,0,0.06) 0, rgba(0,0,0,0.06) 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(0,0,0,0.06) 0, rgba(0,0,0,0.06) 1px, transparent 0, transparent 50%);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+    .rsvp-section .section-title { color: var(--brown); }
+    .rsvp-section .section-divider { background: var(--brown); }
+    .rsvp-note {
+      font-size: 1.05rem; color: var(--brown); opacity: 0.85;
+      margin-bottom: 2rem; max-width: 560px; line-height: 1.65;
+      position: relative;
+    }
+    .form-wrap {
+      position: relative;
+      background: var(--white);
+      border: 3px solid var(--brown);
+      border-radius: 16px;
+      box-shadow: 7px 7px 0 var(--brown);
+      overflow: hidden;
+      max-width: 700px;
+    }
+    .form-wrap iframe {
+      display: block; width: 100%;
+      height: 700px; border: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--yolk); font-family: 'Boogaloo', cursive; font-size: 1.1rem; }
+
+    /* ── EGG DECORATOR BLOBS ── */
+    .egg-float {
+      position: absolute;
+      font-size: 5rem;
+      opacity: 0.07;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── RESPONSIVE NAV ── */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#top">🥚 Vajíčk<span>o</span>vá Party</a>
+    <ul class="nav-links">
+      <li><a href="#about">O čem to je</a></li>
+      <li><a href="#rules">Pravidla</a></li>
+      <li><a href="#team">Kuchyňský štáb</a></li>
+      <li><a href="#rsvp">Přihlášení</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-egg-left">🥚</div>
+    <div class="hero-egg-right">🥚</div>
+
+    <div class="hero-badge">🍳 Jedna noc · Jedna pomazánka · Jeden vítěz</div>
+    <h1>
+      Vajíčková
+      <em>Party</em>
+    </h1>
+    <p class="hero-sub">Největší vajíčková událost Dejvic všech dob.</p>
+
+    <div class="hero-info-pills">
+      <span class="pill">📅 Neděle</span>
+      <span class="pill">🕖 19:00</span>
+      <span class="pill">📍 Kavárna Alibi, Dejvice</span>
+      <span class="pill">🏆 Nejlepší pomazánka vyhrává cenu</span>
+    </div>
+
+    <a href="#rsvp" class="cta-btn">Přihlásit se 🥚</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="hatch-bg">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-title">O čem to <span>je?</span></h2>
+          <div class="section-divider"></div>
+          <p>
+            Každý host přijde s <strong>domácí vajíčkovou pomazánkou</strong>.
+            Položíš ji na stůl. Všichni ochutnají. Lidé rozhodnou.
+          </p>
+          <p>
+            Domácí výroba je tady nejvyšší ctností. Kupovaná pomazánka je sice technicky povolená,
+            ale <strong>morálně velmi pochybná.</strong> Tajné recepty jsou vítány —
+            ingredience prozrazovat nemusíš.
+          </p>
+          <p>
+            Na konci večera <strong>nejlepší pomazánka vyhrává cenu.</strong>
+            Sláva, čest a možná trofej ve tvaru vejce.
+          </p>
+        </div>
+        <div class="about-visual">
+          <div class="big-egg">🥚🍳🥚</div>
+          <p>Přines svůj<br/>tajný recept.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules" class="rules-section">
+    <div class="section-inner">
+      <h2 class="section-title">Pra<span style="color:var(--yolk)">vidla</span></h2>
+      <div class="section-divider"></div>
+      <div class="rules-grid">
+
+        <div class="rule-card">
+          <div class="rule-num">01</div>
+          <h3>Přines pomazánku</h3>
+          <p>Každý host přináší domácí vajíčkovou pomazánku. Bez výjimek. Bez výmluv.</p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-num">02</div>
+          <h3>Domácí = král</h3>
+          <p>Vyrobil/a jsi ji doma od základu? Už teď jsi napřed. Kupovaná je společenské riziko.</p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-num">03</div>
+          <h3>Ochutnávej všechno</h3>
+          <p>Musíš zkusit aspoň tři pomazánky. Soutěž není soutěž, pokud nesoutěžíš.</p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-num">04</div>
+          <h3>Hlasuj poctivě</h3>
+          <p>Hlasuj pro nejlepší pomazánku, ne pro kamaráda. Ať vyhraje nejlepší vejce.</p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-num">05</div>
+          <h3>Tajemství povoleno</h3>
+          <p>Recept je tvoje věc. Nemusíš prozrazovat ingredience. Tajemství se respektuje.</p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-num">06</div>
+          <h3>Dobrou náladu povinně</h3>
+          <p>Tohle je party. Smej se, jez vajíčka, užij si Kavárnu Alibi. To je vše.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="section-inner">
+      <h2 class="section-title">Kuchyňský <span>štáb</span></h2>
+      <div class="section-divider"></div>
+      <div class="team-grid">
+
+        <div class="team-card">
+          <div class="team-photo"><img src="juli.png" alt="Juli" /></div>
+          <div class="team-info">
+            <div class="team-role">Vajíčková výkonná šéfkuchařka</div>
+            <div class="team-name">Juli</div>
+            <span class="team-badge">👑 Nejvyšší velitelka</span>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo"><img src="hana.png" alt="Hana" /></div>
+          <div class="team-info">
+            <div class="team-role">Sous Chef</div>
+            <div class="team-name">Hana</div>
+            <span class="team-badge">🥄 Druhá v žloutku</span>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo"><img src="martin.png" alt="Martínek" /></div>
+          <div class="team-info">
+            <div class="team-role">Kuchař na plný úvazek</div>
+            <div class="team-name">Martínek</div>
+            <span class="team-badge">🍳 Míchaný veterán</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp" class="rsvp-section">
+    <div class="section-inner">
+      <h2 class="section-title">Přihláš <span style="color:var(--accent)">se</span></h2>
+      <div class="section-divider"></div>
+      <p class="rsvp-note">
+        Dej nám vědět, že přijdeš! Řekni nám, jestli bereš někoho s sebou, a klidně
+        prozraď svůj recept — nebo ho nech tajným. Tvoje volba 🤫
+      </p>
+      <div class="form-wrap">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSdgX6az9DORoJkmBDWH_WRkswszC9h6OeNga4BHQ8GpdDvHyg/viewform?embedded=true"
+          title="Vajíčková Party RSVP Form"
+          loading="lazy">
+          Loading form…
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>🥚 Vajíčková Party</strong></p>
+    <p style="margin-top:0.4rem;">Neděle · 19:00 · Kavárna Alibi, Dejvice</p>
+    <p style="margin-top:0.4rem; font-size:0.75rem; opacity:0.45;">Zorganizováno s láskou, vejci a pochybnou kulinářskou autoritou.</p>
+  </footer>
+
+</body>
+</html>
